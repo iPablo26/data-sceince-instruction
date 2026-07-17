@@ -9,6 +9,7 @@ Welcome to the **Data Science 2nd Semester Learning Activity** repository. This 
 This repository contains the following datasets and files:
 
 *   **`First Live Session - Introduction to Data Wrangling.ipynb`**: The primary Jupyter Notebook containing live session exercises, code examples, and step-by-step workflows for data cleaning and wrangling.
+*   **`Second Live Session - Data Wrangling & Filtering.ipynb`**: Jupyter Notebook containing exercises and workflows for data filtering and subsetting.
 *   **`nigeria_unemployment_missing_data.csv`**: A dataset capturing unemployment characteristics in Nigeria (Age, Gender, Region, Education Level, Employment Status, Years of Experience, Monthly Income). This dataset contains intentionally introduced missing values (nulls) to serve as a practical playground for data cleaning.
 *   **`nigeria_economic_data.csv`**: Socio-economic indicators of individuals in Nigeria (including regions, monthly income in NGN, occupation, employment type, and poverty status classification).
 *   **`nigeria_nursing_mothers_healthcare.csv`**: Indicators of maternal and child healthcare services across Nigeria (geopolitical zone, residence type, wealth quintile, skilled birth attendance, facility delivery, exclusive breastfeeding, immunization, and distance to the nearest healthcare facility).
@@ -81,6 +82,65 @@ unemployment_data_avg_years['Education_Level'] = unemployment_data_avg_years['Ed
 
 # Re-inspect categories
 unemployment_data_avg_years['Education_Level'].value_counts()
+```
+
+---
+
+## 🔍 Data Filtering & Anomalies Workflow & Activities
+
+The data filtering activities are detailed in the `Second Live Session - Data Wrangling & Filtering.ipynb` notebook and focus on targeted subsetting, error detection, and cleaning:
+
+### 1. Conceptual Analogy: The Nightclub Bouncer
+Filtering acts as the bouncer in a nightclub for three main reasons:
+*   **Scope & Focus**: Keeps the ML models focused on relevant data only.
+*   **Removing Logical Impossibilities**: Catches human or machine entry errors by setting logical boundaries.
+*   **Targeted Slicing**: Carves out exact slices of interest.
+
+### 2. Loading the Data
+Importing the `pandas` library and loading the economic dataset:
+```python
+import pandas as pd
+
+# Load dataset
+economic_data = pd.read_csv('nigeria_economic_data.csv')
+economic_data.head(2)
+```
+
+### 3. Filtering Activities
+
+#### 🛑 Activity 1: Filtering Anomalies
+Calculating the average income of working-age adults (Age between 18 and 65) to help set a new minimum wage:
+```python
+# Keep only rows where Age is between 18 and 65 (inclusive)
+adult_only_eco_data = economic_data[(economic_data['Age'] >= 18) & (economic_data['Age'] <= 65)]
+
+print(f"Original Dataset Size: {len(economic_data)}")
+print(f"New Dataset Size: {len(adult_only_eco_data)}")
+```
+
+#### 🎯 Activity 2: Subsetting for a Specific Goal
+Filtering the maternal and child healthcare dataset to focus on the health challenges of the poorest mothers living in rural areas:
+```python
+# Load healthcare dataset
+health_data = pd.read_csv('nigeria_nursing_mothers_healthcare.csv')
+
+# Filter for poorest mothers living in rural areas
+targeted_mothers = health_data[(health_data['Residence'] == 'Rural') & (health_data['Wealth_Quintile'] == 'Poorest')]
+
+print(f"Original Dataset Size: {len(health_data)}")
+print(f"New Dataset Size: {len(targeted_mothers)}")
+```
+
+#### 🕵️ Activity 3: Investigating Suspicious Data
+Detecting logical inconsistencies in the dataset (e.g., individuals under 18 years old claiming to have a Tertiary education level):
+```python
+# Load unemployment dataset
+unemployment_data = pd.read_csv('nigeria_unemployment_missing_data.csv')
+
+# Filter to find anyone under 18 with a Tertiary education level
+suspicious_data = unemployment_data[(unemployment_data['Age'] < 18) & (unemployment_data['Education_Level'] == 'Tertiary')]
+
+print(f"Number of Suspicious Records Found: {len(suspicious_data)}")
 ```
 
 ---
