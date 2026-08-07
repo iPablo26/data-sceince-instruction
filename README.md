@@ -6,19 +6,21 @@
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626.svg)](https://jupyter.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Welcome to the **Data Science 2nd Semester Portfolio** repository. This project showcases advanced techniques in data wrangling, missing data imputation, targeted demographic subsetting, and multi-dimensional data aggregation using Python, `pandas`, `numpy`, `matplotlib`, and `seaborn`.
+Welcome to the **Data Science 2nd Semester Portfolio** repository. This project showcases advanced techniques in data wrangling, missing data imputation, targeted demographic subsetting, multi-dimensional data aggregation, and exploratory outlier detection using Python, `pandas`, `numpy`, `matplotlib`, and `seaborn`.
 
-All analytical workflows are applied to realistic socio-economic and healthcare datasets from **Nigeria**, addressing real-world policy and analytical challenges in developmental economics, maternal healthcare, labor market dynamics, and public policy research.
+All analytical workflows are applied to realistic socio-economic and healthcare datasets from **Nigeria** as well as real-estate structural data, addressing real-world policy and analytical challenges in developmental economics, maternal healthcare, labor market dynamics, public policy research, and property valuation.
 
 ---
 
 ## 📂 Project Architecture
 
 ```
+├── Fifth Live Session - Outlier & Outlier Detection.ipynb
 ├── First Live Session - Introduction to Data Wrangling.ipynb
+├── Fourth Live Session - Data Wrangling & Missing_data.ipynb
 ├── Second Live Session - Data Wrangling & Filtering.ipynb
 ├── Third Live Session - Data Aggregation.ipynb
-├── Fourth Live Session - Data Wrangling & Missing_data.ipynb
+├── house_prices.csv
 ├── nigeria_economic_data.csv
 ├── nigeria_nursing_mothers_healthcare.csv
 └── nigeria_unemployment_missing_data.csv
@@ -32,9 +34,11 @@ All analytical workflows are applied to realistic socio-economic and healthcare 
 | **`Second Live Session - Data Wrangling & Filtering.ipynb`** | Boundary validation, demographic subsetting, anomaly detection, and the "Nightclub Bouncer" framework. | Boolean masking, demographic filters, anomaly tracking |
 | **`Third Live Session - Data Aggregation.ipynb`** | Logical bucketing, multi-level indexing, statistical summary cards, and group-wise metrics. | `.groupby()`, `.agg()`, `.size()` |
 | **`Fourth Live Session - Data Wrangling & Missing_data.ipynb`** | History of missingness in Python, Sentinel vs. Masking, `NaN` propagation, Pandas nullable types, KDE distribution auditing, and group-based imputation. | `Int32`, `pd.NA`, `np.nansum()`, `sns.histplot()`, group-wise median/mean imputation |
+| **`Fifth Live Session - Outlier & Outlier Detection.ipynb`** | Exploratory Data Analysis for Outlier Detection, distinguishing bad vs. good outliers, string feature extraction, ranged metric parsing, custom pipeline checkpoints, and domain-driven threshold filtering. | `custom parser functions`, `is_float()`, `convert_sqft_to_num()`, `.apply()`, boolean masking for physical constraints (`total_sqft/bhk < 300`) |
 
 ### 📄 Production Datasets
 
+* 📊 **`house_prices.csv`** (13,320 records): Real-estate structural dataset containing property features (*area_type, availability, location, size, society, total_sqft, bath, balcony, price*) used for exploratory outlier detection, ranged numeric conversion, feature extraction (`bhk`), and domain threshold pruning.
 * 📊 **`nigeria_unemployment_missing_data.csv`** (5,000 records): Features demographic attributes (*Age, Gender, Region, Location, Education Level, Employment Status, Years of Experience, Monthly Income NGN*) with intentionally engineered missing patterns for auditing and imputation exercises.
 * 📊 **`nigeria_economic_data.csv`** (10,000 records): Socio-economic indicators covering geopolitical zones, urban/rural classification, monthly income (NGN), occupation categories, employment formality, and poverty status classifications.
 * 📊 **`nigeria_nursing_mothers_healthcare.csv`** (10,000 records): Maternal and child health indicators across Nigeria (*Wealth Quintile, Skilled Birth Attendance, Healthcare Facility Delivery, Exclusive Breastfeeding Rates, Immunization Status, Facility Distance in km*).
@@ -170,6 +174,54 @@ unemp_data['Years_Of_Experience'] = unemp_data['Years_Of_Experience'].fillna(gro
 
 ---
 
+### 5️⃣ Live Session 5: Exploratory Data Analysis for Outliers & Outlier Detection
+
+#### 🐑 Conceptual Framework: Spotting the Black Sheep
+* **Bad Outliers vs. Good Outliers**: Distinguishing measurement errors/data typos (bad outliers) from authentic high-value structural anomalies (good outliers).
+* **Sensitivity of Central Tendency**: Understanding how extreme value anomalies heavily skew parameter estimates (sample mean/average) and why outlier detection is vital prior to predictive modeling.
+* **Domain-Guided Boundary Thresholds**: Collaborating with real-estate domain experts to establish physical domain constraints (e.g., minimum standard living area of 300 sqft per bedroom/BHK).
+* **Sequential DataFrame Checkpointing**: Implementing defensive data pipeline architecture using incremental DataFrame checkpoints (`housing_data_one` through `housing_data_five`) to maintain complete audit traceability.
+
+#### 🔑 Code Workflow
+```python
+import pandas as pd
+import numpy as np
+
+# Load & Initialize Pipeline Checkpoint
+housing_data = pd.read_csv('house_prices.csv')
+housing_data_one = housing_data.copy()
+
+# Feature Pruning & Missing Data Pruning
+housing_data_one.drop(columns=['area_type', 'availability', 'society', 'balcony'], inplace=True)
+housing_data_two = housing_data_one.dropna()
+
+# 1. Feature Engineering: Extract Bedrooms, Hall & Kitchen (BHK) from String
+housing_data_two['bhk'] = housing_data_two['size'].apply(lambda x: int(x.split(' ')[0]))
+
+# 2. Ranged Value Parsing (Converting Range Expressions like '520 - 645' to Numeric Mean)
+def convert_sqft_to_num(x):
+    tokens = str(x).split('-')
+    if len(tokens) == 2:
+        return (float(tokens[0]) + float(tokens[1])) / 2
+    try:
+        return float(x)
+    except:
+        return None
+
+housing_data_three = housing_data_two.copy()
+housing_data_three['total_sqft'] = housing_data_three['total_sqft'].apply(convert_sqft_to_num)
+
+# 3. Metric Feature Engineering: Price per Square Foot
+housing_data_four = housing_data_three.copy()
+housing_data_four['price_per_sqft(100)'] = housing_data_four['price'] * 100 / housing_data_four['total_sqft']
+
+# 4. Domain Outlier Detection & Removal (Pruning rooms under 300 sqft/BHK)
+housing_data_five = housing_data_four[~(housing_data_four['total_sqft'] / housing_data_four['bhk'] < 300)]
+print(f"Cleaned DataFrame Shape: {housing_data_five.shape}") # 744 anomalous records removed
+```
+
+---
+
 ## 📊 Summary of Analytical Findings
 
 | Analytical Focus | Key Metric / Result | Strategic Policy / Business Impact |
@@ -178,6 +230,7 @@ unemp_data['Years_Of_Experience'] = unemp_data['Years_Of_Experience'].fillna(gro
 | **Healthcare Priority** | North West zone accounts for the highest count of vulnerable poorest mothers (601 records). | Direct maternal health subsidies, immunization clinics, and skilled birth attendant deployments to North West facilities. |
 | **Labor Market Experience** | Experience averages across Employed (21.7 yrs), Underemployed (22.4 yrs), and Unemployed (20.8 yrs) show near parity. | Unemployment is driven by macro-structural economic friction rather than a candidate experience deficit. |
 | **Missing Data Imputation** | Distribution-aware group median imputation preserves variance compared to naive global mean substitution. | Prevents artificial variance compression in econometric predictive modeling pipelines. |
+| **Outlier Detection & Hygiene** | Pruned 744 anomalous property records with physically impossible dwelling sizes (< 300 sqft/BHK; 13,246 $\rightarrow$ 12,502 records). | Eliminates extreme structural skew, preventing severe distortion in real-estate automated valuation modeling (AVM) algorithms. |
 
 ---
 
@@ -205,3 +258,4 @@ unemp_data['Years_Of_Experience'] = unemp_data['Years_Of_Experience'].fillna(gro
 
 ## 📜 License
 This project is licensed under the **MIT License** - see the `LICENSE` file for details.
+
