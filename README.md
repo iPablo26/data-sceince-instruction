@@ -4,11 +4,13 @@
 [![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458.svg)](https://pandas.pydata.org/)
 [![NumPy](https://img.shields.io/badge/NumPy-Scientific%20Computing-013243.svg)](https://numpy.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626.svg)](https://jupyter.org/)
+[![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557c.svg)](https://matplotlib.org/)
+[![Seaborn](https://img.shields.io/badge/Seaborn-Statistical%20Viz-388e3c.svg)](https://seaborn.pydata.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Welcome to the **Data Science 2nd Semester Portfolio** repository. This project showcases advanced techniques in data wrangling, missing data imputation, targeted demographic subsetting, multi-dimensional data aggregation, and exploratory outlier detection using Python, `pandas`, `numpy`, `matplotlib`, and `seaborn`.
+Welcome to the **Data Science 2nd Semester Portfolio** repository. This project showcases advanced end-to-end data engineering and analytical workflows in data wrangling, missing data imputation architectures, demographic subsetting, multi-dimensional data aggregation, and statistical outlier detection pipelines using Python, `pandas`, `numpy`, `matplotlib`, and `seaborn`.
 
-All analytical workflows are applied to realistic socio-economic and healthcare datasets from **Nigeria** as well as real-estate structural data, addressing real-world policy and analytical challenges in developmental economics, maternal healthcare, labor market dynamics, public policy research, and property valuation.
+All analytical workflows are applied to realistic socio-economic and healthcare datasets from **Nigeria** as well as real-estate structural data, addressing real-world policy and analytical challenges in developmental economics, maternal healthcare, labor market dynamics, public policy research, and property valuation modeling.
 
 ---
 
@@ -18,7 +20,9 @@ All analytical workflows are applied to realistic socio-economic and healthcare 
 ├── Fifth Live Session - Outlier & Outlier Detection.ipynb
 ├── First Live Session - Introduction to Data Wrangling.ipynb
 ├── Fourth Live Session - Data Wrangling & Missing_data.ipynb
+├── README.md
 ├── Second Live Session - Data Wrangling & Filtering.ipynb
+├── Sixth Live Session - Outlier & Outlier Detection Part 2.ipynb
 ├── Third Live Session - Data Aggregation.ipynb
 ├── house_prices.csv
 ├── nigeria_economic_data.csv
@@ -34,11 +38,12 @@ All analytical workflows are applied to realistic socio-economic and healthcare 
 | **`Second Live Session - Data Wrangling & Filtering.ipynb`** | Boundary validation, demographic subsetting, anomaly detection, and the "Nightclub Bouncer" framework. | Boolean masking, demographic filters, anomaly tracking |
 | **`Third Live Session - Data Aggregation.ipynb`** | Logical bucketing, multi-level indexing, statistical summary cards, and group-wise metrics. | `.groupby()`, `.agg()`, `.size()` |
 | **`Fourth Live Session - Data Wrangling & Missing_data.ipynb`** | History of missingness in Python, Sentinel vs. Masking, `NaN` propagation, Pandas nullable types, KDE distribution auditing, and group-based imputation. | `Int32`, `pd.NA`, `np.nansum()`, `sns.histplot()`, group-wise median/mean imputation |
-| **`Fifth Live Session - Outlier & Outlier Detection.ipynb`** | Exploratory Data Analysis for Outlier Detection, distinguishing bad vs. good outliers, string feature extraction, ranged metric parsing, custom pipeline checkpoints, and domain-driven threshold filtering. | `custom parser functions`, `is_float()`, `convert_sqft_to_num()`, `.apply()`, boolean masking for physical constraints (`total_sqft/bhk < 300`) |
+| **`Fifth Live Session - Outlier & Outlier Detection.ipynb`** | Exploratory Data Analysis for Outlier Detection, bad vs. good outliers, string feature extraction, ranged metric parsing, custom pipeline checkpoints, and domain-driven threshold filtering. | `custom parser functions`, `is_float()`, `convert_sqft_to_num()`, `.apply()`, boolean masking for physical constraints (`total_sqft/bhk < 300`) |
+| **`Sixth Live Session - Outlier & Outlier Detection Part 2.ipynb`** | Advanced Statistical Outlier Removal, Empirical Gaussian Distribution filtering ($\mu \pm 1\sigma$), Location-grouped price-per-sqft cleaning, Cross-BHK pricing anomaly elimination, and scatter plot cluster auditing. | `remove_pps_outliers()`, `remove_bhk_outliers()`, `plot_scatter_chart()`, location-based `.groupby()`, pipeline checkpoints (`housing_data_six` to `eight`) |
 
 ### 📄 Production Datasets
 
-* 📊 **`house_prices.csv`** (13,320 records): Real-estate structural dataset containing property features (*area_type, availability, location, size, society, total_sqft, bath, balcony, price*) used for exploratory outlier detection, ranged numeric conversion, feature extraction (`bhk`), and domain threshold pruning.
+* 📊 **`house_prices.csv`** (13,320 records): Real-estate structural dataset containing property features (*area_type, availability, location, size, society, total_sqft, bath, balcony, price*) used for exploratory outlier detection, ranged numeric conversion, feature extraction (`bhk`), statistical distribution pruning, and location-aware pricing cleaning.
 * 📊 **`nigeria_unemployment_missing_data.csv`** (5,000 records): Features demographic attributes (*Age, Gender, Region, Location, Education Level, Employment Status, Years of Experience, Monthly Income NGN*) with intentionally engineered missing patterns for auditing and imputation exercises.
 * 📊 **`nigeria_economic_data.csv`** (10,000 records): Socio-economic indicators covering geopolitical zones, urban/rural classification, monthly income (NGN), occupation categories, employment formality, and poverty status classifications.
 * 📊 **`nigeria_nursing_mothers_healthcare.csv`** (10,000 records): Maternal and child health indicators across Nigeria (*Wealth Quintile, Skilled Birth Attendance, Healthcare Facility Delivery, Exclusive Breastfeeding Rates, Immunization Status, Facility Distance in km*).
@@ -112,7 +117,6 @@ print(f"Detected Anomalies: {len(anomalies)}")
 Aggregation condenses granular records into high-level business intelligence by categorizing observations into logical buckets and computing key summary statistics.
 
 #### 🔑 Code Workflows
-
 ```python
 # Single-Variable Grouping: Income Return on Education
 income_by_edu = economy_data.groupby('Education_Level')['Monthly_Income_NGN'].mean().round(2)
@@ -174,7 +178,7 @@ unemp_data['Years_Of_Experience'] = unemp_data['Years_Of_Experience'].fillna(gro
 
 ---
 
-### 5️⃣ Live Session 5: Exploratory Data Analysis for Outliers & Outlier Detection
+### 5️⃣ Live Session 5: Exploratory Data Analysis for Outliers & Outlier Detection (Part 1)
 
 #### 🐑 Conceptual Framework: Spotting the Black Sheep
 * **Bad Outliers vs. Good Outliers**: Distinguishing measurement errors/data typos (bad outliers) from authentic high-value structural anomalies (good outliers).
@@ -222,6 +226,77 @@ print(f"Cleaned DataFrame Shape: {housing_data_five.shape}") # 744 anomalous rec
 
 ---
 
+### 6️⃣ Live Session 6: Outlier & Outlier Detection (Part 2 - Statistical Distribution & Location Pruning)
+
+#### 🎯 Conceptual Framework: Empirical Distribution & Neighborhood Price Normalization
+* **Standard Deviation Boundary Filtering ($\mu \pm 1\sigma$)**: Assuming normal distribution characteristics within localized neighborhood clusters, price-per-square-foot values outside 1 standard deviation of the location mean are removed as statistical noise or erroneous listings.
+* **Cross-BHK Pricing Anomaly Elimination**: In real-estate markets, a property with fewer bedrooms (e.g., 2 BHK) should not cost more per sqft than a larger property (e.g., 3 BHK) within the exact same location and square footage profile. Properties breaking this real-world constraint are identified and removed.
+* **Scatter Plot Auditing**: Generating scatter plot visualizations (`plot_scatter_chart`) to inspect distribution clusters across major real-estate sub-markets ('Rajaji Nagar', 'Whitefield', 'Hebbal') before and after filtering.
+* **Multi-Stage Pipeline Traceability**: Continuing the sequential DataFrame pipeline methodology (`housing_data_six`, `housing_data_seven`, `housing_data_eight`) for auditability and verification.
+
+#### 🔑 Code Workflow
+```python
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load Checkpoint 5 (from Session 5 with physical domain filter applied)
+# housing_data_five shape: (12502, 6)
+
+# 1. Location-Grouped Price per Sqft Outlier Removal (Mean +/- 1 Standard Deviation)
+def remove_pps_outliers(df):
+    df_outcome = pd.DataFrame()
+    for key, subdf in df.groupby('location'):
+        mean = np.mean(subdf['price_per_sqft(100)'])
+        std = np.std(subdf['price_per_sqft(100)'])
+        extract_df = subdf[
+            (subdf['price_per_sqft(100)'] > (mean - std)) & 
+            (subdf['price_per_sqft(100)'] <= (mean + std))
+        ]
+        df_outcome = pd.concat([df_outcome, extract_df], ignore_index=True)
+    return df_outcome
+
+housing_data_six = remove_pps_outliers(housing_data_five.copy())
+# Result: 3,241 location price outliers removed (12,502 -> 9,261 records)
+
+# 2. Scatter Visualization Diagnostic Function
+def plot_scatter_chart(df, location):
+    bhk2 = df[(df['location'] == location) & (df['bhk'] == 2)]
+    bhk3 = df[(df['location'] == location) & (df['bhk'] == 3)]
+    plt.figure(figsize=(10, 6))
+    plt.scatter(bhk2['total_sqft'], bhk2['price_per_sqft(100)'], color='blue', label='2 BHK', s=50)
+    plt.scatter(bhk3['total_sqft'], bhk3['price_per_sqft(100)'], color='green', marker='+', label='3 BHK', s=50)
+    plt.xlabel("Total Square Feet Area")
+    plt.ylabel("Price Per Square Feet (x100)")
+    plt.title(f"Location Scatter Analysis: {location}")
+    plt.legend()
+
+# 3. Cross-BHK Pricing Anomaly Pruning (Remove 2 BHKs priced higher than 1 BHK mean in same location)
+def remove_bhk_outliers(df):
+    exclude_indices = np.array([])
+    for location, location_df in df.groupby('location'):
+        bhk_stats = {}
+        for bhk, bhk_df in location_df.groupby('bhk'):
+            bhk_stats[bhk] = {
+                'mean': np.mean(bhk_df['price_per_sqft(100)']),
+                'std': np.std(bhk_df['price_per_sqft(100)']),
+                'count': bhk_df.shape[0]
+            }
+        for bhk, bhk_df in location_df.groupby('bhk'):
+            stats = bhk_stats.get(bhk - 1)
+            if stats and stats['count'] > 5:
+                exclude_indices = np.append(
+                    exclude_indices, 
+                    bhk_df[bhk_df['price_per_sqft(100)'] < stats['mean']].index.values
+                )
+    return df.drop(exclude_indices, axis='index')
+
+housing_data_eight = remove_bhk_outliers(housing_data_six.copy())
+# Result: 1,750 cross-BHK pricing anomalies removed (9,261 -> 7,511 records)
+```
+
+---
+
 ## 📊 Summary of Analytical Findings
 
 | Analytical Focus | Key Metric / Result | Strategic Policy / Business Impact |
@@ -230,7 +305,9 @@ print(f"Cleaned DataFrame Shape: {housing_data_five.shape}") # 744 anomalous rec
 | **Healthcare Priority** | North West zone accounts for the highest count of vulnerable poorest mothers (601 records). | Direct maternal health subsidies, immunization clinics, and skilled birth attendant deployments to North West facilities. |
 | **Labor Market Experience** | Experience averages across Employed (21.7 yrs), Underemployed (22.4 yrs), and Unemployed (20.8 yrs) show near parity. | Unemployment is driven by macro-structural economic friction rather than a candidate experience deficit. |
 | **Missing Data Imputation** | Distribution-aware group median imputation preserves variance compared to naive global mean substitution. | Prevents artificial variance compression in econometric predictive modeling pipelines. |
-| **Outlier Detection & Hygiene** | Pruned 744 anomalous property records with physically impossible dwelling sizes (< 300 sqft/BHK; 13,246 $\rightarrow$ 12,502 records). | Eliminates extreme structural skew, preventing severe distortion in real-estate automated valuation modeling (AVM) algorithms. |
+| **Domain Outlier Pruning** | Pruned 744 anomalous property records with physically impossible dwelling sizes (< 300 sqft/BHK; 13,246 $\rightarrow$ 12,502 records). | Eliminates extreme structural skew, preventing severe distortion in real-estate automated valuation modeling (AVM) algorithms. |
+| **Statistical Outlier Cleaning** | Filtered 3,241 price-per-sqft extreme outliers outside $\mu \pm 1\sigma$ per location cluster (12,502 $\rightarrow$ 9,261 records). | Normalizes location pricing variance for stable Gaussian feature modeling. |
+| **Cross-BHK Pricing Hygiene** | Pruned 1,750 cross-BHK pricing anomalies where smaller units exceeded larger unit price averages (9,261 $\rightarrow$ 7,511 records). | Achieves a high-fidelity dataset (7,511 clean records, 43.6% total noise reduction from 13,320 initial records) ready for machine learning model training. |
 
 ---
 
@@ -258,4 +335,3 @@ print(f"Cleaned DataFrame Shape: {housing_data_five.shape}") # 744 anomalous rec
 
 ## 📜 License
 This project is licensed under the **MIT License** - see the `LICENSE` file for details.
-
