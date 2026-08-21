@@ -3,14 +3,15 @@
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
 [![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458.svg)](https://pandas.pydata.org/)
 [![NumPy](https://img.shields.io/badge/NumPy-Scientific%20Computing-013243.svg)](https://numpy.org/)
+[![SciPy](https://img.shields.io/badge/SciPy-Statistical%20Inference-8CAAE6.svg)](https://scipy.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626.svg)](https://jupyter.org/)
 [![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557c.svg)](https://matplotlib.org/)
 [![Seaborn](https://img.shields.io/badge/Seaborn-Statistical%20Viz-388e3c.svg)](https://seaborn.pydata.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Welcome to the **Data Science 2nd Semester Portfolio** repository. This project showcases advanced end-to-end data engineering and analytical workflows in data wrangling, missing data imputation architectures, demographic subsetting, multi-dimensional data aggregation, and statistical outlier detection pipelines using Python, `pandas`, `numpy`, `matplotlib`, and `seaborn`.
+Welcome to the **Data Science 2nd Semester Portfolio** repository. This project showcases an advanced, end-to-end data science portfolio covering data engineering, data wrangling, missing data imputation architectures, demographic subsetting, multi-dimensional data aggregation, statistical outlier removal, data governance frameworks, and inferential hypothesis testing pipelines using Python, `pandas`, `numpy`, `scipy.stats`, `matplotlib`, and `seaborn`.
 
-All analytical workflows are applied to realistic socio-economic and healthcare datasets from **Nigeria** as well as real-estate structural data, addressing real-world policy and analytical challenges in developmental economics, maternal healthcare, labor market dynamics, public policy research, and property valuation modeling.
+All analytical workflows are applied to realistic socio-economic and healthcare datasets from **Nigeria** as well as real-estate structural data and educational performance datasets, addressing real-world policy and analytical challenges in developmental economics, maternal healthcare, labor market dynamics, property valuation modeling, data security compliance, and empirical decision-making.
 
 ---
 
@@ -22,6 +23,7 @@ All analytical workflows are applied to realistic socio-economic and healthcare 
 ├── Fourth Live Session - Data Wrangling & Missing_data.ipynb
 ├── README.md
 ├── Second Live Session - Data Wrangling & Filtering.ipynb
+├── Seventh Live Session - Data Governance & Inferential Statistics.ipynb
 ├── Sixth Live Session - Outlier & Outlier Detection Part 2.ipynb
 ├── Third Live Session - Data Aggregation.ipynb
 ├── house_prices.csv
@@ -38,8 +40,9 @@ All analytical workflows are applied to realistic socio-economic and healthcare 
 | **`Second Live Session - Data Wrangling & Filtering.ipynb`** | Boundary validation, demographic subsetting, anomaly detection, and the "Nightclub Bouncer" framework. | Boolean masking, demographic filters, anomaly tracking |
 | **`Third Live Session - Data Aggregation.ipynb`** | Logical bucketing, multi-level indexing, statistical summary cards, and group-wise metrics. | `.groupby()`, `.agg()`, `.size()` |
 | **`Fourth Live Session - Data Wrangling & Missing_data.ipynb`** | History of missingness in Python, Sentinel vs. Masking, `NaN` propagation, Pandas nullable types, KDE distribution auditing, and group-based imputation. | `Int32`, `pd.NA`, `np.nansum()`, `sns.histplot()`, group-wise median/mean imputation |
-| **`Fifth Live Session - Outlier & Outlier Detection.ipynb`** | Exploratory Data Analysis for Outlier Detection, bad vs. good outliers, string feature extraction, ranged metric parsing, custom pipeline checkpoints, and domain-driven threshold filtering. | `custom parser functions`, `is_float()`, `convert_sqft_to_num()`, `.apply()`, boolean masking for physical constraints (`total_sqft/bhk < 300`) |
+| **`Fifth Live Session - Outlier & Outlier Detection.ipynb`** | Exploratory Data Analysis for Outlier Detection, bad vs. good outliers, string feature extraction, ranged metric parsing, custom pipeline checkpoints, and domain-driven threshold filtering. | `custom parser functions`, `is_float()`, `convert_sqft_to_num()`, `.apply()`, boolean masking (`total_sqft/bhk < 300`) |
 | **`Sixth Live Session - Outlier & Outlier Detection Part 2.ipynb`** | Advanced Statistical Outlier Removal, Empirical Gaussian Distribution filtering ($\mu \pm 1\sigma$), Location-grouped price-per-sqft cleaning, Cross-BHK pricing anomaly elimination, and scatter plot cluster auditing. | `remove_pps_outliers()`, `remove_bhk_outliers()`, `plot_scatter_chart()`, location-based `.groupby()`, pipeline checkpoints (`housing_data_six` to `eight`) |
+| **`Seventh Live Session - Data Governance & Inferential Statistics.ipynb`** | Enterprise Data Governance vs. Data Management, The Six Pillars of Governance, Inferential Statistics foundations (Population vs. Sample, $H_0$ vs. $H_a$, p-values, Confidence Intervals), and Hypothesis Testing for Machine Learning. | `scipy.stats`, t-tests (`stats.ttest_ind`), p-value evaluation ($\alpha = 0.05$), hypothesis validation |
 
 ### 📄 Production Datasets
 
@@ -297,6 +300,64 @@ housing_data_eight = remove_bhk_outliers(housing_data_six.copy())
 
 ---
 
+### 7️⃣ Live Session 7: Data Governance & Inferential Statistics
+
+#### 🛡️ Conceptual Framework A: Data Governance vs. Data Management
+* **Data Management**: Tactical technical execution — writing Python code, performing data wrangling, cleaning datasets, and constructing ETL pipelines.
+* **Data Governance**: Strategic enterprise policy framework defining data stewardship, security protocols, authorized data usage, quality compliance, and retention lifecycles ("The restaurant's food safety code").
+
+##### The Six Pillars of Data Governance:
+1. **Accountability**: Designating explicit data stewards and business owners responsible for data assets.
+2. **Transparency**: Maintaining complete data lineage, source documentation, and clear disclosures for users and regulatory bodies.
+3. **Data Quality**: Establishing strict standards for accuracy, consistency, timeliness, and completeness across datasets.
+4. **Security**: Enforcing role-based access controls (RBAC), data encryption, and authorized user permissions.
+5. **Purpose Limitation**: Restricting data consumption strictly to declared operational purposes unless explicit re-consent is granted.
+6. **Data Retention**: Enforcing strict retention schedules and automated purging policies once data lifecycle limits expire.
+
+#### 🎲 Conceptual Framework B: Inferential Statistics — Backbone of Machine Learning
+* **Descriptive vs. Inferential**: Descriptive statistics summarize observed sample data; Inferential statistics leverage sample data to make mathematically sound deductions about an unobserved broader population ("Testing a single spoonful to evaluate the entire pot of soup").
+* **Machine Learning Applications**:
+  * **Feature Selection**: Identifying statistically significant predictor variables versus non-informative noise.
+  * **A/B Testing**: Evaluating structural differences in conversion or performance between variant strategies.
+  * **Model Validation**: Utilizing hypothesis testing to confirm that model performance gains are statistically significant rather than artifacts of random sampling.
+
+##### The Four Pillars of Inferential Testing:
+1. **Population vs. Sample**: Inferring parameters of a complete population from a representative sample subset.
+2. **Null ($H_0$) vs. Alternative ($H_a$) Hypothesis**:
+   * **$H_0$ (Status Quo)**: Assumes no effect, no difference, or independence.
+   * **$H_a$ (Claim)**: Assumes a statistically significant effect or structural difference exists.
+3. **p-Value & Decision Threshold**: The probability of observing sample results assuming $H_0$ is true. If $p \le \alpha$ (typically $\alpha = 0.05$), reject $H_0$ ("If p is low, $H_0$ must go").
+4. **Confidence Intervals**: A calibrated range of values likely to contain the true population parameter at a specified confidence level (e.g., 95%).
+
+#### 🔑 Code Workflow
+```python
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+# 1. Load Educational System Performance Dataset
+us_edu_data = pd.read_csv('us_education_system_dataset.csv')
+
+# 2. Separate Sub-groups for Comparative Hypothesis Testing
+public_schools = us_edu_data[us_edu_data['School_Type'] == 'Public']['Graduation_Rate']
+private_schools = us_edu_data[us_edu_data['School_Type'] == 'Private']['Graduation_Rate']
+
+# 3. Two-Sample Independent t-Test (Evaluating Graduation Rate Disparities)
+t_stat, p_val = stats.ttest_ind(public_schools.dropna(), private_schools.dropna())
+
+print(f"t-statistic: {t_stat:.4f}")
+print(f"p-value: {p_val:.4e}")
+
+# 4. Statistical Decision Logic
+alpha = 0.05
+if p_val < alpha:
+    print("Reject Null Hypothesis (H0): Significant difference in graduation rates detected.")
+else:
+    print("Fail to Reject Null Hypothesis (H0): No statistically significant difference detected.")
+```
+
+---
+
 ## 📊 Summary of Analytical Findings
 
 | Analytical Focus | Key Metric / Result | Strategic Policy / Business Impact |
@@ -308,6 +369,7 @@ housing_data_eight = remove_bhk_outliers(housing_data_six.copy())
 | **Domain Outlier Pruning** | Pruned 744 anomalous property records with physically impossible dwelling sizes (< 300 sqft/BHK; 13,246 $\rightarrow$ 12,502 records). | Eliminates extreme structural skew, preventing severe distortion in real-estate automated valuation modeling (AVM) algorithms. |
 | **Statistical Outlier Cleaning** | Filtered 3,241 price-per-sqft extreme outliers outside $\mu \pm 1\sigma$ per location cluster (12,502 $\rightarrow$ 9,261 records). | Normalizes location pricing variance for stable Gaussian feature modeling. |
 | **Cross-BHK Pricing Hygiene** | Pruned 1,750 cross-BHK pricing anomalies where smaller units exceeded larger unit price averages (9,261 $\rightarrow$ 7,511 records). | Achieves a high-fidelity dataset (7,511 clean records, 43.6% total noise reduction from 13,320 initial records) ready for machine learning model training. |
+| **Data Governance & Inference** | Strategic 6-Pillar Governance framework & Hypothesis Testing ($t$-test, $p$-value decision rules). | Establishes organizational data safety standards, prevents misuse/violations, and validates model improvement significance over random luck. |
 
 ---
 
@@ -323,7 +385,7 @@ housing_data_eight = remove_bhk_outliers(housing_data_six.copy())
    ```bash
    python3 -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
-   pip install pandas numpy matplotlib seaborn jupyterlab
+   pip install pandas numpy scipy matplotlib seaborn jupyterlab
    ```
 
 3. **Launch JupyterLab**:
