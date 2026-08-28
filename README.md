@@ -11,13 +11,14 @@
 
 Welcome to the **Data Science 2nd Semester Portfolio** repository. This project showcases an advanced, end-to-end data science portfolio covering data engineering, data wrangling, missing data imputation architectures, demographic subsetting, multi-dimensional data aggregation, statistical outlier removal, data governance frameworks, and inferential hypothesis testing pipelines using Python, `pandas`, `numpy`, `scipy.stats`, `matplotlib`, and `seaborn`.
 
-All analytical workflows are applied to realistic socio-economic and healthcare datasets from **Nigeria** as well as real-estate structural data and educational performance datasets, addressing real-world policy and analytical challenges in developmental economics, maternal healthcare, labor market dynamics, property valuation modeling, data security compliance, and empirical decision-making.
+All analytical workflows are applied to realistic socio-economic and healthcare datasets from **Nigeria** as well as real-estate structural data and educational performance datasets, addressing real-world policy and analytical challenges in developmental economics, maternal healthcare, labor market dynamics, property valuation modeling, enterprise data governance compliance, and empirical hypothesis testing.
 
 ---
 
 ## 📂 Project Architecture
 
 ```
+├── Eight Live Session - Inferential Statistics(t-test).ipynb
 ├── Fifth Live Session - Outlier & Outlier Detection.ipynb
 ├── First Live Session - Introduction to Data Wrangling.ipynb
 ├── Fourth Live Session - Data Wrangling & Missing_data.ipynb
@@ -29,7 +30,8 @@ All analytical workflows are applied to realistic socio-economic and healthcare 
 ├── house_prices.csv
 ├── nigeria_economic_data.csv
 ├── nigeria_nursing_mothers_healthcare.csv
-└── nigeria_unemployment_missing_data.csv
+├── nigeria_unemployment_missing_data.csv
+└── us_education_system_dataset.csv
 ```
 
 ### 📘 Notebook Modules
@@ -42,7 +44,8 @@ All analytical workflows are applied to realistic socio-economic and healthcare 
 | **`Fourth Live Session - Data Wrangling & Missing_data.ipynb`** | History of missingness in Python, Sentinel vs. Masking, `NaN` propagation, Pandas nullable types, KDE distribution auditing, and group-based imputation. | `Int32`, `pd.NA`, `np.nansum()`, `sns.histplot()`, group-wise median/mean imputation |
 | **`Fifth Live Session - Outlier & Outlier Detection.ipynb`** | Exploratory Data Analysis for Outlier Detection, bad vs. good outliers, string feature extraction, ranged metric parsing, custom pipeline checkpoints, and domain-driven threshold filtering. | `custom parser functions`, `is_float()`, `convert_sqft_to_num()`, `.apply()`, boolean masking (`total_sqft/bhk < 300`) |
 | **`Sixth Live Session - Outlier & Outlier Detection Part 2.ipynb`** | Advanced Statistical Outlier Removal, Empirical Gaussian Distribution filtering ($\mu \pm 1\sigma$), Location-grouped price-per-sqft cleaning, Cross-BHK pricing anomaly elimination, and scatter plot cluster auditing. | `remove_pps_outliers()`, `remove_bhk_outliers()`, `plot_scatter_chart()`, location-based `.groupby()`, pipeline checkpoints (`housing_data_six` to `eight`) |
-| **`Seventh Live Session - Data Governance & Inferential Statistics.ipynb`** | Enterprise Data Governance vs. Data Management, The Six Pillars of Governance, Inferential Statistics foundations (Population vs. Sample, $H_0$ vs. $H_a$, p-values, Confidence Intervals), and Hypothesis Testing for Machine Learning. | `scipy.stats`, t-tests (`stats.ttest_ind`), p-value evaluation ($\alpha = 0.05$), hypothesis validation |
+| **`Seventh Live Session - Data Governance & Inferential Statistics.ipynb`** | Enterprise Data Governance vs. Data Management, The Six Pillars of Governance, Inferential Statistics foundations (Population vs. Sample, $H_0$ vs. $H_a$, p-values, Confidence Intervals), and the role of inference in Machine Learning. | Strategic frameworks, 6 Pillars audit, inference theory, initial dataset exploration |
+| **`Eight Live Session - Inferential Statistics(t-test).ipynb`** | Two-Sample Independent Hypothesis Testing, A/B Testing campaign spend simulation, $p$-value decision rules, and US Educational System graduation rate disparity analysis across public vs. private non-profit institutions. | `scipy.stats.ttest_ind`, `np.random.normal()`, hypothesis decision logic ($\alpha = 0.05$), distribution analysis |
 
 ### 📄 Production Datasets
 
@@ -50,6 +53,7 @@ All analytical workflows are applied to realistic socio-economic and healthcare 
 * 📊 **`nigeria_unemployment_missing_data.csv`** (5,000 records): Features demographic attributes (*Age, Gender, Region, Location, Education Level, Employment Status, Years of Experience, Monthly Income NGN*) with intentionally engineered missing patterns for auditing and imputation exercises.
 * 📊 **`nigeria_economic_data.csv`** (10,000 records): Socio-economic indicators covering geopolitical zones, urban/rural classification, monthly income (NGN), occupation categories, employment formality, and poverty status classifications.
 * 📊 **`nigeria_nursing_mothers_healthcare.csv`** (10,000 records): Maternal and child health indicators across Nigeria (*Wealth Quintile, Skilled Birth Attendance, Healthcare Facility Delivery, Exclusive Breastfeeding Rates, Immunization Status, Facility Distance in km*).
+* 📊 **`us_education_system_dataset.csv`** (5,000 records): Comprehensive educational institution metrics across US public, private religious, private for-profit, and private non-profit schools (*institution_name, state, county, level, control, total_enrollment, student_teacher_ratio, percent_free_reduced_lunch, racial demographics, funding percentages, per_pupil_expenditure_usd, math/reading proficiency, graduation_rate_pct*), utilized for empirical independent two-sample t-test hypothesis validation.
 
 ---
 
@@ -300,7 +304,7 @@ housing_data_eight = remove_bhk_outliers(housing_data_six.copy())
 
 ---
 
-### 7️⃣ Live Session 7: Data Governance & Inferential Statistics
+### 7️⃣ Live Session 7: Enterprise Data Governance Frameworks & Foundations of Statistical Inference
 
 #### 🛡️ Conceptual Framework A: Data Governance vs. Data Management
 * **Data Management**: Tactical technical execution — writing Python code, performing data wrangling, cleaning datasets, and constructing ETL pipelines.
@@ -324,36 +328,74 @@ housing_data_eight = remove_bhk_outliers(housing_data_six.copy())
 ##### The Four Pillars of Inferential Testing:
 1. **Population vs. Sample**: Inferring parameters of a complete population from a representative sample subset.
 2. **Null ($H_0$) vs. Alternative ($H_a$) Hypothesis**:
-   * **$H_0$ (Status Quo)**: Assumes no effect, no difference, or independence.
-   * **$H_a$ (Claim)**: Assumes a statistically significant effect or structural difference exists.
-3. **p-Value & Decision Threshold**: The probability of observing sample results assuming $H_0$ is true. If $p \le \alpha$ (typically $\alpha = 0.05$), reject $H_0$ ("If p is low, $H_0$ must go").
-4. **Confidence Intervals**: A calibrated range of values likely to contain the true population parameter at a specified confidence level (e.g., 95%).
+   * **$H_0$ (Status Quo / Presumption of Innocence)**: Assumes no effect, no difference, or independence.
+   * **$H_a$ (Claim / Proof Beyond Reasonable Doubt)**: Assumes a statistically significant effect or structural difference exists.
+3. **p-Value & Decision Threshold**: The probability of observing sample results assuming $H_0$ is true. If $p \le \alpha$ (typically $\alpha = 0.05$), reject $H_0$ (*"If p is low, $H_0$ must go"*).
+4. **Confidence Intervals**: A calibrated mathematical net capturing the true population parameter at a specified certainty level (e.g., 95%).
 
-#### 🔑 Code Workflow
+---
+
+### 8️⃣ Live Session 8: Inferential Statistics & Two-Sample Independent t-Test Applications
+
+#### ⚖️ Conceptual Framework: The Independent Two-Sample $t$-Test
+* **Independent $t$-Test vs. Paired $t$-Test**:
+  * **Independent $t$-Test**: Compares means between two distinct, non-overlapping groups (e.g., Public Schools vs. Private Non-Profit Schools; Treatment Group vs. Control Group).
+  * **Paired $t$-Test**: Compares means from the exact same cohort measured across two distinct time points (e.g., Pre-training vs. Post-training scores).
+* **Correct vs. Incorrect $p$-Value Interpretation**:
+  * ❌ *Incorrect*: "There is a $0.01\%$ probability that the null hypothesis is true."
+  *  *Correct*: "Assuming there is truly no difference between the two groups, the probability of observing a difference this large purely by random chance is $0.01\%$."
+* **The Decision Rule ($\alpha = 0.05$)**:
+  * If $p < 0.05 \implies$ **Reject $H_0$**: The observed difference is statistically significant.
+  * If $p \ge 0.05 \implies$ **Fail to Reject $H_0$**: Insufficient evidence to establish divergence beyond random variation.
+
+#### 🔑 Code Workflow A: Marketing Campaign A/B Test Simulation
 ```python
 import numpy as np
-import pandas as pd
-from scipy import stats
+from scipy.stats import ttest_ind
 
-# 1. Load Educational System Performance Dataset
+# 1. Simulate Realistic A/B Experiment
+np.random.seed(42)
+control = np.random.normal(loc=500, scale=100, size=100)    # Non-campaign recipients
+treatment = np.random.normal(loc=550, scale=100, size=100)  # Campaign recipients
+
+# 2. Evaluate Sample Means & Lift
+diff = treatment.mean() - control.mean()
+print(f"Control Mean: ${control.mean():.2f} | Treatment Mean: ${treatment.mean():.2f}")
+print(f"Observed Customer Spending Difference: ${diff:.2f}")
+
+# 3. Independent Two-Sample t-Test
+t_stat, p_val = ttest_ind(treatment, control)
+print(f"t-statistic: {t_stat:.4f} | p-value: {p_val:.4e}")
+# Result: t = 3.8737, p = 0.000146 -> Significant spend increase due to campaign
+```
+
+#### 🔑 Code Workflow B: US Educational System Graduation Disparity Analysis
+```python
+import pandas as pd
+from scipy.stats import ttest_ind
+
+# 1. Ingest Institution-Level Performance Dataset (5,000 records)
 us_edu_data = pd.read_csv('us_education_system_dataset.csv')
 
-# 2. Separate Sub-groups for Comparative Hypothesis Testing
-public_schools = us_edu_data[us_edu_data['School_Type'] == 'Public']['Graduation_Rate']
-private_schools = us_edu_data[us_edu_data['School_Type'] == 'Private']['Graduation_Rate']
+# 2. Extract Target Cohorts for Comparison
+public_grads = us_edu_data[us_edu_data['control'] == 'Public']['graduation_rate_pct']
+private_grads = us_edu_data[us_edu_data['control'] == 'Private Non-Profit']['graduation_rate_pct']
 
-# 3. Two-Sample Independent t-Test (Evaluating Graduation Rate Disparities)
-t_stat, p_val = stats.ttest_ind(public_schools.dropna(), private_schools.dropna())
+# 3. Compute Group Metrics
+print(f"Public Schools Mean Graduation Rate: {public_grads.mean():.2f}%")
+print(f"Private Non-Profit Schools Mean Graduation Rate: {private_grads.mean():.2f}%")
 
-print(f"t-statistic: {t_stat:.4f}")
-print(f"p-value: {p_val:.4e}")
+# 4. Execute Independent Two-Sample t-Test
+t_stat, p_val = ttest_ind(public_grads, private_grads)
+print(f"Calculated t-statistic: {t_stat:.4f}")
+print(f"Calculated p-value: {p_val:.4f}")
 
-# 4. Statistical Decision Logic
+# 5. Strategic Decision Engine
 alpha = 0.05
 if p_val < alpha:
-    print("Reject Null Hypothesis (H0): Significant difference in graduation rates detected.")
+    print("Decision: Reject Null Hypothesis (H0). Statistically significant graduation rate difference exists.")
 else:
-    print("Fail to Reject Null Hypothesis (H0): No statistically significant difference detected.")
+    print("Decision: Fail to Reject Null Hypothesis (H0). Difference is within random sampling variation.")
 ```
 
 ---
@@ -369,7 +411,8 @@ else:
 | **Domain Outlier Pruning** | Pruned 744 anomalous property records with physically impossible dwelling sizes (< 300 sqft/BHK; 13,246 $\rightarrow$ 12,502 records). | Eliminates extreme structural skew, preventing severe distortion in real-estate automated valuation modeling (AVM) algorithms. |
 | **Statistical Outlier Cleaning** | Filtered 3,241 price-per-sqft extreme outliers outside $\mu \pm 1\sigma$ per location cluster (12,502 $\rightarrow$ 9,261 records). | Normalizes location pricing variance for stable Gaussian feature modeling. |
 | **Cross-BHK Pricing Hygiene** | Pruned 1,750 cross-BHK pricing anomalies where smaller units exceeded larger unit price averages (9,261 $\rightarrow$ 7,511 records). | Achieves a high-fidelity dataset (7,511 clean records, 43.6% total noise reduction from 13,320 initial records) ready for machine learning model training. |
-| **Data Governance & Inference** | Strategic 6-Pillar Governance framework & Hypothesis Testing ($t$-test, $p$-value decision rules). | Establishes organizational data safety standards, prevents misuse/violations, and validates model improvement significance over random luck. |
+| **Enterprise Data Governance** | Strategic 6-Pillar Governance framework (Accountability, Transparency, Quality, Security, Purpose, Retention). | Establishes organizational data safety standards, prevents compliance violations, and ensures regulatory alignment. |
+| **Educational Hypothesis Testing** | Independent 2-Sample $t$-Test ($t = -12.0869, p < 0.0001$) on US school graduation rates (Public: 84.40% vs. Private Non-Profit: 87.83%). | Rejects $H_0$ with extreme statistical significance ($p < 10^{-4}$), demonstrating how inferential testing validates structural institutional disparities over random sampling noise. |
 
 ---
 
