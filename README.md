@@ -13,6 +13,10 @@ Welcome to the **Data Science 2nd Semester Portfolio** repository. This project 
 
 All analytical workflows are applied to realistic socio-economic and healthcare datasets from **Nigeria** as well as real-estate structural data and educational performance datasets, addressing real-world policy and analytical challenges in developmental economics, maternal healthcare, labor market dynamics, property valuation modeling, enterprise data governance compliance, and empirical hypothesis testing.
 
+> [!IMPORTANT]
+> **Educational Disclaimer & Policy Caveat:**
+> The datasets utilized across this repository (covering Nigerian socio-economic indicators, maternal healthcare, labor market metrics, real estate properties, and American educational system structures) are synthetically curated, modeled, and engineered exclusively for **educational, instructional, and pedagogical demonstration purposes**. They do not reflect real-world administrative records, official census metrics, or ground-truth institutional realities of the Nigerian or American systems.
+
 ---
 
 ## 📂 Project Architecture
@@ -22,6 +26,7 @@ All analytical workflows are applied to realistic socio-economic and healthcare 
 ├── Fifth Live Session - Outlier & Outlier Detection.ipynb
 ├── First Live Session - Introduction to Data Wrangling.ipynb
 ├── Fourth Live Session - Data Wrangling & Missing_data.ipynb
+├── Nineth Live Session - Inferential Statistics(t_test) PT 2.ipynb
 ├── README.md
 ├── Second Live Session - Data Wrangling & Filtering.ipynb
 ├── Seventh Live Session - Data Governance & Inferential Statistics.ipynb
@@ -31,6 +36,7 @@ All analytical workflows are applied to realistic socio-economic and healthcare 
 ├── nigeria_economic_data.csv
 ├── nigeria_nursing_mothers_healthcare.csv
 ├── nigeria_unemployment_missing_data.csv
+├── us_education_system_data_dictionary.md
 └── us_education_system_dataset.csv
 ```
 
@@ -46,14 +52,16 @@ All analytical workflows are applied to realistic socio-economic and healthcare 
 | **`Sixth Live Session - Outlier & Outlier Detection Part 2.ipynb`** | Advanced Statistical Outlier Removal, Empirical Gaussian Distribution filtering ($\mu \pm 1\sigma$), Location-grouped price-per-sqft cleaning, Cross-BHK pricing anomaly elimination, and scatter plot cluster auditing. | `remove_pps_outliers()`, `remove_bhk_outliers()`, `plot_scatter_chart()`, location-based `.groupby()`, pipeline checkpoints (`housing_data_six` to `eight`) |
 | **`Seventh Live Session - Data Governance & Inferential Statistics.ipynb`** | Enterprise Data Governance vs. Data Management, The Six Pillars of Governance, Inferential Statistics foundations (Population vs. Sample, $H_0$ vs. $H_a$, p-values, Confidence Intervals), and the role of inference in Machine Learning. | Strategic frameworks, 6 Pillars audit, inference theory, initial dataset exploration |
 | **`Eight Live Session - Inferential Statistics(t-test).ipynb`** | Two-Sample Independent Hypothesis Testing, A/B Testing campaign spend simulation, $p$-value decision rules, and US Educational System graduation rate disparity analysis across public vs. private non-profit institutions. | `scipy.stats.ttest_ind`, `np.random.normal()`, hypothesis decision logic ($\alpha = 0.05$), distribution analysis |
+| **`Nineth Live Session - Inferential Statistics(t_test) PT 2.ipynb`** | Advanced Inferential Hypothesis Testing Suite: One-Way ANOVA across NCES locales, Chi-Square Test of Independence for Title I vs. STEM certification, Pearson Correlation significance testing, and Data Governance consolidation. | `scipy.stats.f_oneway`, `scipy.stats.chi2_contingency`, `scipy.stats.pearsonr`, `pd.crosstab`, hypothesis decision engine ($\alpha = 0.05$) |
 
-### 📄 Production Datasets
+### 📄 Production Datasets & Documentation
 
 * 📊 **`house_prices.csv`** (13,320 records): Real-estate structural dataset containing property features (*area_type, availability, location, size, society, total_sqft, bath, balcony, price*) used for exploratory outlier detection, ranged numeric conversion, feature extraction (`bhk`), statistical distribution pruning, and location-aware pricing cleaning.
 * 📊 **`nigeria_unemployment_missing_data.csv`** (5,000 records): Features demographic attributes (*Age, Gender, Region, Location, Education Level, Employment Status, Years of Experience, Monthly Income NGN*) with intentionally engineered missing patterns for auditing and imputation exercises.
 * 📊 **`nigeria_economic_data.csv`** (10,000 records): Socio-economic indicators covering geopolitical zones, urban/rural classification, monthly income (NGN), occupation categories, employment formality, and poverty status classifications.
 * 📊 **`nigeria_nursing_mothers_healthcare.csv`** (10,000 records): Maternal and child health indicators across Nigeria (*Wealth Quintile, Skilled Birth Attendance, Healthcare Facility Delivery, Exclusive Breastfeeding Rates, Immunization Status, Facility Distance in km*).
-* 📊 **`us_education_system_dataset.csv`** (5,000 records): Comprehensive educational institution metrics across US public, private religious, private for-profit, and private non-profit schools (*institution_name, state, county, level, control, total_enrollment, student_teacher_ratio, percent_free_reduced_lunch, racial demographics, funding percentages, per_pupil_expenditure_usd, math/reading proficiency, graduation_rate_pct*), utilized for empirical independent two-sample t-test hypothesis validation.
+* 📊 **`us_education_system_dataset.csv`** (5,000 records): Comprehensive educational institution metrics across US public, private religious, private for-profit, and private non-profit schools (*institution_name, state, county, level, control, total_enrollment, student_teacher_ratio, percent_free_reduced_lunch, racial demographics, funding percentages, per_pupil_expenditure_usd, math/reading proficiency, graduation_rate_pct*), utilized for empirical independent two-sample t-test hypothesis validation, multi-group ANOVA, categorical independence testing, and expenditure correlation modeling.
+* 📑 **[`us_education_system_data_dictionary.md`](us_education_system_data_dictionary.md)**: Standardized data dictionary and schema documentation defining all 35 institutional variables, NCES alignment, SES indicators, funding mechanics, and analytical use cases.
 
 ---
 
@@ -400,6 +408,91 @@ else:
 
 ---
 
+### 9️⃣ Live Session 9: Advanced Inferential Hypothesis Testing Suite (ANOVA, Chi-Square, & Pearson Correlation)
+
+#### 🥫 Conceptual Framework A: One-Way ANOVA — Comparing Multiple Groups (*The Tomato Factory Analogy*)
+* **The Core Problem & Type I Error Inflation**: Comparing means across 3 or more groups (e.g., testing 3 brands of canned tomatoes, or comparing student-teacher ratios across City, Suburban, and Rural schools) cannot be achieved via multiple pairwise $t$-tests without rapidly compounding the family-wise false positive rate ($\alpha_{\text{family}} = 1 - (1 - 0.05)^k$).
+* **The ANOVA Principle ($F$-Statistic)**: One-Way Analysis of Variance evaluates whether the variance *between* group means is significantly larger than the variance *within* individual groups:
+  $$F = \frac{\text{MS}_{\text{between}}}{\text{MS}_{\text{within}}} = \frac{\text{Explained Variance}}{\text{Unexplained Variance}}$$
+* **Hypothesis Formulation**:
+  * **$H_0$**: Average student-teacher staffing ratios are equal across all geographic locales ($\mu_{\text{city}} = \mu_{\text{suburban}} = \mu_{\text{rural}}$).
+  * **$H_a$**: At least one geographic locale exhibits a statistically different average staffing ratio.
+* **Empirical Result**: $F = 0.7063, p = 0.4936$. Since $p \ge 0.05$, we **Fail to Reject $H_0$**. Staffing ratios across city, suburban, and rural districts do not demonstrate statistically significant divergence.
+
+#### 🍿 Conceptual Framework B: The Chi-Square Test of Independence — Connecting Categorical Dimensions (*The Movie Theatre Snack Bar Analogy*)
+* **The Core Problem**: Evaluating whether two categorical variables share an underlying structural connection (e.g., whether a moviegoer's snack preference—popcorn, fish pie, or donuts—depends on movie genre: Action vs. Comedy).
+* **Educational Equity Application**: Investigating whether an educational institution's federal Title I economic disadvantage classification (`title_i_status`) structurally influences its likelihood of offering state- or nationally-certified STEM programming (`stem_certified_flag`).
+* **Contingency Matrix & Expected Frequencies**: Constructing cross-tabulation matrices comparing observed sample counts ($O$) against theoretical expected counts ($E$) under the assumption of complete statistical independence:
+  $$\chi^2 = \sum \frac{(O - E)^2}{E}$$
+* **Hypothesis Formulation**:
+  * **$H_0$**: STEM certification is completely independent of federal Title I economic disadvantage status.
+  * **$H_a$**: STEM certification is structurally associated with Title I eligibility.
+* **Empirical Result**: $\chi^2 = 3.7630, p = 0.2882 (\text{df} = 3)$. Since $p \ge 0.05$, we **Fail to Reject $H_0$**. STEM certification offerings are distributed independently of Title I funding classifications.
+
+#### 🎯 Conceptual Framework C: Correlation Coefficient Significance — The Smoking Gun (*Height vs. Weight Analogy*)
+* **The Core Problem**: Pearson's correlation coefficient ($r$) condenses multi-point scatterplots into a standardized metric $[-1, 1]$. On finite sample data, an observed correlation ($r \approx 0.20$) could simply represent random sampling artifact. We must compute standard errors and evaluate the probability of observing such correlation under a zero-effect null.
+* **Real-World Educational Application**: Does annual institutional per-pupil operating expenditure (`per_pupil_expenditure_usd`) correlate with student 4-year cohort graduation rates (`graduation_rate_pct`)?
+* **Hypothesis Formulation**:
+  * **$H_0: \rho = 0$**: Zero linear correlation exists between per-pupil expenditure and graduation rates in the population.
+  * **$H_a: \rho \neq 0$**: A statistically significant linear correlation exists between financial investment and graduation rates.
+* **Empirical Result**: $r = 0.1997, p < 0.0001$. Since $p < 0.05$, we **Reject $H_0$**. A statistically robust, positive linear relationship confirms that higher per-pupil funding correlates with higher graduation rates.
+
+#### 🔑 Code Workflows
+
+```python
+import pandas as pd
+from scipy import stats
+
+# 1. Ingest Institution Dataset
+us_edu_data = pd.read_csv('us_education_system_dataset.csv')
+
+# ==============================================================================
+# WORKFLOW A: ONE-WAY ANOVA (Locale Staffing Ratio Comparison)
+# ==============================================================================
+city_ratios = us_edu_data[us_edu_data['nces_locale'] == 'City - Large']['student_teacher_ratio']
+suburban_ratios = us_edu_data[us_edu_data['nces_locale'] == 'Suburban - Large']['student_teacher_ratio']
+rural_ratios = us_edu_data[us_edu_data['nces_locale'] == 'Rural - Fringe']['student_teacher_ratio']
+
+f_stat, p_val_anova = stats.f_oneway(city_ratios, suburban_ratios, rural_ratios)
+print(f"One-Way ANOVA F-stat: {f_stat:.4f} | p-value: {p_val_anova:.4f}")
+
+alpha = 0.05
+if p_val_anova < alpha:
+    print("Decision: Reject H0. Staffing ratios differ significantly across locales.")
+else:
+    print("Decision: Fail to Reject H0. Geographic ratio differences are consistent with random sampling noise.")
+
+# ==============================================================================
+# WORKFLOW B: CHI-SQUARE TEST OF INDEPENDENCE (Title I vs. STEM Certification)
+# ==============================================================================
+contingency_table = pd.crosstab(us_edu_data['title_i_status'], us_edu_data['stem_certified_flag'])
+print("Contingency Matrix:\n", contingency_table)
+
+chi2_stat, p_val_chi2, dof, expected = stats.chi2_contingency(contingency_table)
+print(f"Chi-Square Stat: {chi2_stat:.4f} | p-value: {p_val_chi2:.4f} | Degrees of Freedom: {dof}")
+
+if p_val_chi2 < alpha:
+    print("Decision: Reject H0. STEM certification is structurally associated with Title I status.")
+else:
+    print("Decision: Fail to Reject H0. STEM certification is distributed independently of Title I status.")
+
+# ==============================================================================
+# WORKFLOW C: CORRELATION COEFFICIENT SIGNIFICANCE (Expenditure vs. Graduation)
+# ==============================================================================
+grad_rate = us_edu_data['graduation_rate_pct']
+spending = us_edu_data['per_pupil_expenditure_usd']
+
+r_coeff, p_val_corr = stats.pearsonr(grad_rate, spending)
+print(f"Pearson r: {r_coeff:.4f} | p-value: {p_val_corr:.4e}")
+
+if p_val_corr < alpha:
+    print("Decision: Reject H0. Statistically significant positive correlation between spending and graduation.")
+else:
+    print("Decision: Fail to Reject H0. Linear association is not statistically distinguishable from zero.")
+```
+
+---
+
 ## 📊 Summary of Analytical Findings
 
 | Analytical Focus | Key Metric / Result | Strategic Policy / Business Impact |
@@ -413,6 +506,9 @@ else:
 | **Cross-BHK Pricing Hygiene** | Pruned 1,750 cross-BHK pricing anomalies where smaller units exceeded larger unit price averages (9,261 $\rightarrow$ 7,511 records). | Achieves a high-fidelity dataset (7,511 clean records, 43.6% total noise reduction from 13,320 initial records) ready for machine learning model training. |
 | **Enterprise Data Governance** | Strategic 6-Pillar Governance framework (Accountability, Transparency, Quality, Security, Purpose, Retention). | Establishes organizational data safety standards, prevents compliance violations, and ensures regulatory alignment. |
 | **Educational Hypothesis Testing** | Independent 2-Sample $t$-Test ($t = -12.0869, p < 0.0001$) on US school graduation rates (Public: 84.40% vs. Private Non-Profit: 87.83%). | Rejects $H_0$ with extreme statistical significance ($p < 10^{-4}$), demonstrating how inferential testing validates structural institutional disparities over random sampling noise. |
+| **Geographic Staffing Parity (ANOVA)** | One-Way ANOVA ($F = 0.7063, p = 0.4936$) across City, Suburban, and Rural student-teacher ratios. | Fails to reject $H_0$; demonstrates staffing parity across primary geographic archetypes without statistically significant locale-driven ratio disparities. |
+| **STEM & Equity Independence (Chi-Square)** | Chi-Square Test of Independence ($\chi^2 = 3.7630, p = 0.2882, \text{df}=3$) between Title I tiers and STEM certification flags. | Fails to reject $H_0$; indicates that institutional STEM certification offerings are distributed independently of federal Title I economic disadvantage classifications. |
+| **Expenditure-Graduation Dynamic (Pearson $r$)** | Pearson Correlation ($r = 0.1997, p < 0.0001$) between per-pupil expenditure and graduation rates. | Rejects $H_0$; confirms a statistically significant, positive linear association validating that capital investments structurally correlate with student completion outcomes. |
 
 ---
 
