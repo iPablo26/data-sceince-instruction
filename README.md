@@ -516,8 +516,8 @@ else:
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/iPablo26/data-sceince-instruction.git
-   cd data-sceince-instruction
+   git clone https://github.com/iPablo26/data-science-instruction.git
+   cd data-science-instruction
    ```
 
 2. **Set Up Environment & Install Dependencies**:
