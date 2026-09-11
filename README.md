@@ -9,7 +9,7 @@
 [![Seaborn](https://img.shields.io/badge/Seaborn-Statistical%20Viz-388e3c.svg)](https://seaborn.pydata.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Welcome to the **Data Science 2nd Semester Portfolio** repository. This project showcases an advanced, end-to-end data science portfolio covering data engineering, data wrangling, missing data imputation architectures, demographic subsetting, multi-dimensional data aggregation, statistical outlier removal, data governance frameworks, and inferential hypothesis testing pipelines using Python, `pandas`, `numpy`, `scipy.stats`, `matplotlib`, and `seaborn`.
+Welcome to the **Data Science 2nd Semester Portfolio** repository. This project showcases an advanced, end-to-end data science portfolio covering data engineering, data wrangling, missing data imputation architectures, demographic subsetting, multi-dimensional data aggregation, statistical outlier removal, data governance frameworks, inferential hypothesis testing pipelines, and high-performance numerical computing (NumPy array memory architectures, SIMD vectorization, multidimensional linear algebra, array broadcasting, and boolean masking) using Python, `pandas`, `numpy`, `scipy.stats`, `matplotlib`, and `seaborn`.
 
 All analytical workflows are applied to realistic socio-economic and healthcare datasets from **Nigeria** as well as real-estate structural data and educational performance datasets, addressing real-world policy and analytical challenges in developmental economics, maternal healthcare, labor market dynamics, property valuation modeling, enterprise data governance compliance, and empirical hypothesis testing.
 
@@ -31,6 +31,7 @@ All analytical workflows are applied to realistic socio-economic and healthcare 
 ├── Second Live Session - Data Wrangling & Filtering.ipynb
 ├── Seventh Live Session - Data Governance & Inferential Statistics.ipynb
 ├── Sixth Live Session - Outlier & Outlier Detection Part 2.ipynb
+├── Tenth Live Session - Introduction to NumPy.ipynb
 ├── Third Live Session - Data Aggregation.ipynb
 ├── house_prices.csv
 ├── nigeria_economic_data.csv
@@ -53,6 +54,7 @@ All analytical workflows are applied to realistic socio-economic and healthcare 
 | **`Seventh Live Session - Data Governance & Inferential Statistics.ipynb`** | Enterprise Data Governance vs. Data Management, The Six Pillars of Governance, Inferential Statistics foundations (Population vs. Sample, $H_0$ vs. $H_a$, p-values, Confidence Intervals), and the role of inference in Machine Learning. | Strategic frameworks, 6 Pillars audit, inference theory, initial dataset exploration |
 | **`Eight Live Session - Inferential Statistics(t-test).ipynb`** | Two-Sample Independent Hypothesis Testing, A/B Testing campaign spend simulation, $p$-value decision rules, and US Educational System graduation rate disparity analysis across public vs. private non-profit institutions. | `scipy.stats.ttest_ind`, `np.random.normal()`, hypothesis decision logic ($\alpha = 0.05$), distribution analysis |
 | **`Nineth Live Session - Inferential Statistics(t_test) PT 2.ipynb`** | Advanced Inferential Hypothesis Testing Suite: One-Way ANOVA across NCES locales, Chi-Square Test of Independence for Title I vs. STEM certification, Pearson Correlation significance testing, and Data Governance consolidation. | `scipy.stats.f_oneway`, `scipy.stats.chi2_contingency`, `scipy.stats.pearsonr`, `pd.crosstab`, hypothesis decision engine ($\alpha = 0.05$) |
+| **`Tenth Live Session - Introduction to NumPy.ipynb`** | Numerical Python foundations, memory contiguity architecture, SIMD vectorization vs. Python loop overhead, image pixel manipulation (bit depth, masking, inversion, reshaping), multi-dimensional matrix operations on institutional education metrics, axis-wise aggregations (`axis=0` vs `axis=1`), array broadcasting & data centering, and high-performance boolean masking. | `np.array()`, `np.mean(axis=0)`, `np.max(axis=1)`, `np.full()`, `np.reshape()`, `.astype(np.uint8)`, array broadcasting, vectorized boolean masking (`school_array[mask]`) |
 
 ### 📄 Production Datasets & Documentation
 
@@ -493,6 +495,143 @@ else:
 
 ---
 
+### 🔟 Live Session 10: Numerical Python (NumPy) — High-Performance Memory Architecture, Vectorization, & Multi-Dimensional Matrix Analytics
+
+#### 🥚 Conceptual Framework A: Memory Architecture & Contiguity — The "Scattered Drawers" vs. "Custom Egg Carton" Mental Model
+* **Standard Python Lists (*The Scattered Drawers*)**:
+  * Designed for dynamic heterogeneity and flexible object storage.
+  * In a standard Python list (`[44, 'Pablo', 2.6]`), elements are stored in physically disjoint memory locations across the system heap. Each entry in the list is merely a 64-bit pointer referencing an independent `PyObject` on the heap.
+  * Each `PyObject` wrapper encapsulates extensive administrative overhead (an 8-byte reference count, an 8-byte type pointer, size metadata, and the actual value payload).
+  * *Hardware Consequence*: Sequential access incurs severe pointer indirection and CPU cache misses. Hardware cache lines cannot prefetch contiguous data.
+* **The NumPy ndarray (*The Custom Egg Carton*)**:
+  * Enforces a strict homogeneity contract: every single element must adhere to the exact same fixed data type (e.g., `int64`, `float64`, `uint8`).
+  * Allocates a single, unbroken, contiguous block of physical RAM with uniform byte strides (resembling a 12-slot egg carton where all items reside in one physical container).
+  * Reading and mutating elements requires simple pointer arithmetic (`base_address + index * itemsize`) with zero object boxing or unboxing overhead.
+* **Strategic Machine Learning Implications**:
+  * Machine learning algorithms (linear regressions, gradient descent, transformers, and neural network tensor operations) execute billions of matrix multiplications.
+  * Attempting matrix operations across pointer-fragmented Python lists causes catastrophic memory bloat and CPU pipeline stalls. Contiguous NumPy buffers allow hardware FPUs and vector registers (AVX/SIMD) to saturate memory bus bandwidth.
+
+#### ⚙️ Conceptual Framework B: Vectorization & Universal Functions (ufuncs) — The "Manual Inspector" vs. "Automated Assembly Belt"
+* **Standard Python Loops (*The Manual Quality Inspector*)**:
+  * In standard Python iteration (`[x * 2 for x in my_list]`), the Python interpreter inspects each element individually, checks its internal type header, looks up the corresponding multiplication dunder method (`__mul__`), performs dynamic error checks, allocates a brand-new `PyObject` for the result, and stores the pointer.
+* **Vectorized Universal Functions (*The Automated Assembly Belt*)**:
+  * NumPy executes operations via compiled C/Fortran routines directly across continuous raw memory blocks.
+  * Leverages SIMD (Single Instruction, Multiple Data) CPU registers to apply identical arithmetic instructions simultaneously to multiple data points per clock cycle.
+* **Empirical Speedup**:
+  * Performing scalar multiplication across large sequences:
+    * Standard Python List: $\approx 15.9 \text{ ms}$ ($15,900 \ \mu\text{s}$)
+    * NumPy Vectorized Array: $\approx 1.23 \ \mu\text{s}$
+  * Demonstrates a massive **~12,000x execution acceleration**, illustrating why NumPy is the indispensable mathematical engine underpinning Pandas, SciPy, Scikit-Learn, and PyTorch.
+
+#### 🖼️ Conceptual Framework C: Computer Vision & Digital Image Pixel Matrix Manipulation
+* **Digital Images as Multidimensional Arrays**:
+  * A 2D digital image (e.g., an 8-bit grayscale image of shape $200 \times 200$) is represented natively as a NumPy array where each entry represents pixel intensity:
+    $$\text{Array Shape} = (H, W) = (200, 200) \quad \text{with } 2^8 = 256 \text{ discrete levels } [0, 255]$$
+* **Matrix Arithmetic & Photographic Negative Filter**:
+  * By creating a uniform saturation mask of identical shape initialized to peak intensity (`np.full((200, 200), 255)`), we can compute an inverted photographic negative using vectorized matrix subtraction:
+    $$\mathbf{M}_{\text{inverted}} = -1 \times (\mathbf{A}_{\text{image}} - \mathbf{A}_{\text{mask}}) = \mathbf{A}_{\text{mask}} - \mathbf{A}_{\text{image}}$$
+  * Casting back to `uint8` via `.astype(np.uint8)` ensures optimal byte-level rendering through the PIL imaging pipeline (`Image.fromarray()`).
+* **Spatial Tensor Reshaping**:
+  * Restructuring matrix geometry via `np.reshape(modified_array, (25, 1600))` alters the row-column arrangement without duplicating or copying underlying memory buffers, illustrating NumPy's zero-copy stride manipulation.
+
+#### 🎓 Conceptual Framework D: Multi-Dimensional Matrix Operations on Institutional Data (`us_education_system_dataset.csv`)
+* **DataFrame to ndarray Conversion**:
+  * Extracting educational features (`student_teacher_ratio`, `math_proficiency_pct`, `graduation_rate_pct`) from the 5,000-institution dataset into a 2D matrix of shape `(5000, 3)`.
+* **Aggregating Across Axes (`axis=0` vs. `axis=1`)**:
+  * **`axis=0` (Down the rows / Column-wise reduction)**:
+    * Collapses rows to compute summary statistics for each educational metric across the national institutional population:
+      * Mean Student-Teacher Ratio: $14.93$
+      * Mean Math Proficiency: $60.01\%$
+      * Mean Graduation Rate: $84.93\%$
+  * **`axis=1` (Across columns / Row-wise reduction)**:
+    * Operates across the feature columns to evaluate school-specific performance profiles (e.g., `np.max(school_array, axis=1)`).
+* **Centering Data via Array Broadcasting**:
+  * *Broadcasting Rules*: When executing element-wise operations between arrays of differing dimensions (e.g., 2D matrix `(5000, 3)` and 1D vector `(3,)`), NumPy automatically stretches the smaller array along the leading dimension without making redundant memory allocations.
+  * *Mean Centering*: Subtracting the 1D mean vector from the 2D array (`school_array - avg_metrics`) centers the data around zero, standardizing institutional performance relative to national baselines.
+  * *List Contrast*: Python lists raise a `TypeError: unsupported operand type(s) for -: 'list' and 'int'` when attempting scalar subtraction (`num_list - 3`), whereas NumPy arrays apply scalar broadcast operations natively (`num_list_array - 3`).
+* **Vectorized Boolean Masking & Cohort Extraction**:
+  * Extracting graduation rate column vectors via index slicing: `grad_rates = school_array[:, 2]`.
+  * Constructing conditional predicate masks to segment institutional cohorts without procedural for-loops:
+    * **Elite Cohort**: `grad_rates > 95.0` identifies **241 top-performing institutions**.
+    * **At-Risk Cohort**: `grad_rates < 62.0` flags **1 severely distressed institution** requiring targeted interventions.
+  * Applying boolean masks directly into the 2D matrix (`school_array[high_grad_mask]`) extracts complete multidimensional record slices instantaneously.
+
+#### 🔑 Code Workflows
+
+```python
+import numpy as np
+import pandas as pd
+from PIL import Image
+
+# ==============================================================================
+# WORKFLOW A: LIST VS. NUMPY MEMORY & VECTORIZED PERFORMANCE
+# ==============================================================================
+# 1. Memory Contiguity & Homogeneity
+mixed_list = [44, 'Pablo', 2.6]
+mixed_arr = np.array([44, 'Pablo', 2.6])
+print("List Element Type:", type(mixed_list[0]))        # int (boxed object)
+print("NumPy Array Element Type:", type(mixed_arr[0]))   # numpy.str_ (homogeneous string coercion)
+
+# 2. Vectorized Universal Functions vs. Python Loops
+num_list = [10, 9, 8, 7]
+num_arr = np.array(num_list)
+# num_list - 3  # Raises TypeError: unsupported operand type
+centered_arr = num_arr - 3
+print("Vectorized Scalar Subtraction:", centered_arr)  # [7 6 5 4]
+
+# ==============================================================================
+# WORKFLOW B: COMPUTER VISION & PIXEL MATRIX MATHEMATICS
+# ==============================================================================
+# 1. Ingest Grayscale Image as Matrix
+# image = Image.open('sample_image.tiff')
+# array_image = np.array(image)  # Shape: (200, 200), uint8 [0, 255]
+
+# 2. Construct Saturation Mask & Create Photographic Inversion
+# array_mask = np.full(array_image.shape, 255)
+# inverted_matrix = ((array_image - array_mask) * -1).astype(np.uint8)
+
+# 3. Geometric Tensor Reshaping Without Memory Duplication
+# reshaped_matrix = np.reshape(inverted_matrix, (25, 1600))
+# reconstructed_img = Image.fromarray(reshaped_matrix)
+
+# ==============================================================================
+# WORKFLOW C: MULTI-DIMENSIONAL EDUCATIONAL MATRIX OPERATIONS
+# ==============================================================================
+# 1. Ingest Institution Dataset and Extract Metrics
+us_edu_data = pd.read_csv('us_education_system_dataset.csv')
+school_features = us_edu_data[['student_teacher_ratio', 'math_proficiency_pct', 'graduation_rate_pct']]
+school_array = school_features.to_numpy()
+print("Educational Matrix Shape (Rows, Columns):", school_array.shape) # (5000, 3)
+
+# 2. Aggregating Across Axes
+# axis=0: Column-wise reduction down the rows (National Metric Averages)
+avg_metrics = np.mean(school_array, axis=0)
+print(f"National Averages -> STR: {avg_metrics[0]:.2f} | Math: {avg_metrics[1]:.2f}% | Grad Rate: {avg_metrics[2]:.2f}%")
+
+# axis=1: Row-wise reduction across columns (School Max Values)
+max_school_scores = np.max(school_array, axis=1)
+print(f"Sample Top School Metric Values: {max_school_scores[:5]}")
+
+# 3. Centering Data via Array Broadcasting (5000, 3) - (3,)
+school_array_centered = school_array - avg_metrics
+print("First School Centered Metrics:", school_array_centered[0].round(2))
+
+# 4. Vectorized Boolean Masking & Cohort Extraction
+grad_rates = school_array[:, 2]
+
+# Identify Elite Cohort (Graduation Rate > 95%)
+high_grad_mask = grad_rates > 95.0
+top_performing_schools = school_array[high_grad_mask]
+print(f"Total High-Performing Schools (>95% Grad Rate): {top_performing_schools.shape[0]}") # 241
+
+# Identify At-Risk Cohort (Graduation Rate < 62%)
+low_grad_mask = grad_rates < 62.0
+low_performing_schools = school_array[low_grad_mask]
+print(f"Total At-Risk Schools (<62% Grad Rate): {low_performing_schools.shape[0]}")           # 1
+```
+
+---
+
 ## 📊 Summary of Analytical Findings
 
 | Analytical Focus | Key Metric / Result | Strategic Policy / Business Impact |
@@ -509,6 +648,9 @@ else:
 | **Geographic Staffing Parity (ANOVA)** | One-Way ANOVA ($F = 0.7063, p = 0.4936$) across City, Suburban, and Rural student-teacher ratios. | Fails to reject $H_0$; demonstrates staffing parity across primary geographic archetypes without statistically significant locale-driven ratio disparities. |
 | **STEM & Equity Independence (Chi-Square)** | Chi-Square Test of Independence ($\chi^2 = 3.7630, p = 0.2882, \text{df}=3$) between Title I tiers and STEM certification flags. | Fails to reject $H_0$; indicates that institutional STEM certification offerings are distributed independently of federal Title I economic disadvantage classifications. |
 | **Expenditure-Graduation Dynamic (Pearson $r$)** | Pearson Correlation ($r = 0.1997, p < 0.0001$) between per-pupil expenditure and graduation rates. | Rejects $H_0$; confirms a statistically significant, positive linear association validating that capital investments structurally correlate with student completion outcomes. |
+| **Memory Architecture & Vectorization** | NumPy contiguous memory buffers achieve ~12,000x execution speedup (~1.23 µs vs. ~15.9 ms) over standard Python list iteration. | Validates why homogeneous C-contiguous arrays and SIMD vectorization form the foundational computational engine for production Machine Learning pipelines. |
+| **Institutional Metric Benchmarks (Axis Reduction)** | Multi-dimensional matrix reduction down `axis=0` yields national baselines: 14.93 student-teacher ratio, 60.01% math proficiency, 84.93% graduation rate across 5,000 schools. | Enables rapid dimensional reduction and macro-level baseline benchmarking across heterogeneous educational institutions. |
+| **Broadcast Centering & Cohort Masking** | Memory-efficient array broadcasting centers metrics without data replication; vectorized boolean indexing isolates 241 elite institutions (>95% graduation) and 1 severely distressed school (<62%). | Delivers zero-loop cohort segmentation and relative performance indexing across high-dimensional feature spaces with instant execution latency. |
 
 ---
 
